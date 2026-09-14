@@ -1,28 +1,29 @@
 {
   "version": 2,
+  "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/gioi-thieu/?",
+      "source": "/gioi-thieu",
       "destination": "/gioi-thieu.html"
     },
     {
-      "source": "/model-y/?",
+      "source": "/model-y",
       "destination": "/model-y.html"
     },
     {
-      "source": "/model-3/?",
+      "source": "/model-3",
       "destination": "/model-3.html"
     },
     {
-      "source": "/cybertruck/?",
+      "source": "/cybertruck",
       "destination": "/cybertruck.html"
     },
     {
-      "source": "/model-x/?",
+      "source": "/model-x",
       "destination": "/model-x.html"
     },
     {
-      "source": "/lai-thu/?",
+      "source": "/lai-thu",
       "destination": "/model-y.html"
     },
     {
