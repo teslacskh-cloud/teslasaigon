@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tesla Model 3 Highland — Giá Lăn Bánh & Lái Thử TP.HCM | Tesla Sài Gòn</title>
+  <meta name="description" content="Tesla Model 3 Highland thế hệ mới tại TP.HCM (teslaauto.vn). Giá từ 1.999.000.000 đ, tầm vận hành 629 km WLTP, hệ số cản khí 0.219 Cd, kính cách âm 360°.">
+  <link rel="canonical" href="https://teslaauto.vn/model-3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --tesla-red: #E82127;
+      --tesla-dark: #171A20;
+      --tesla-muted: #71717A;
+      --bg-dark: #0A0A0C;
+      --bg-card: #141418;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 40px;
+      background: rgba(10, 10, 12, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo-link { display: flex; align-items: center; }
+    .logo-svg { height: 18px; width: 120px; fill: #FFFFFF; }
+    nav.desktop-nav { display: flex; align-items: center; gap: 6px; }
+    nav.desktop-nav a {
+      color: #D1D5DB;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    nav.desktop-nav a:hover, nav.desktop-nav a.active {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    nav.desktop-nav a.active { color: var(--tesla-red); }
+    .btn-highlight {
+      background: var(--tesla-red) !important;
+      color: #FFFFFF !important;
+    }
+    .btn-highlight:hover { background: #CC171D !important; }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      cursor: pointer;
+      padding: 6px;
+    }
+    @media (max-width: 960px) {
+      header { padding: 12px 18px; }
+      nav.desktop-nav { display: none; }
+      .mobile-menu-btn { display: flex; align-items: center; justify-content: center; }
+    }
+
+    /* DRAWER */
+    .drawer-overlay {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); z-index: 2999;
+    }
+    .drawer-overlay.active { display: block; }
+    .mobile-drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 320px; max-width: 86vw;
+      background: #FFFFFF; color: #111111; z-index: 3000; transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; flex-direction: column; box-shadow: 6px 0 25px rgba(0,0,0,0.4);
+    }
+    .mobile-drawer.active { transform: translateX(0); }
+    .drawer-header {
+      display: flex; justify-content: space-between; align-items: center; padding: 20px 24px;
+      border-bottom: 1px solid #E5E7EB;
+    }
+    .drawer-brand { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.08em; }
+    .drawer-brand span { color: var(--tesla-red); }
+    .drawer-close { background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #555; }
+    .drawer-links { flex: 1; overflow-y: auto; padding: 20px 18px; }
+    .drawer-category {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; color: #8E8E93;
+      margin-bottom: 8px; text-transform: uppercase;
+    }
+    .drawer-links a {
+      display: flex; flex-direction: column; padding: 12px 14px; border-radius: 8px;
+      text-decoration: none; color: #111111; font-weight: 600; font-size: 0.95rem; margin-bottom: 6px;
+    }
+    .drawer-links a:hover { background: #F4F4F6; color: var(--tesla-red); }
+    .drawer-links a small { font-size: 0.75rem; color: #71717A; font-weight: 400; margin-top: 2px; }
+    .drawer-footer {
+      padding: 20px 24px; border-top: 1px solid #E5E7EB; font-size: 0.82rem; color: #666; background: #FAFAFA;
+    }
+    .drawer-footer a { color: var(--tesla-dark); font-weight: 700; text-decoration: none; }
+
+    /* HERO BANNER */
+    .hero-banner {
+      min-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px 20px 48px;
+      text-align: center;
+      position: relative;
+      background: linear-gradient(180deg, rgba(10,10,12,0.25) 0%, rgba(10,10,12,0.92) 100%),
+                  url('https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-3-Main-Hero-Desktop-LHD.jpg') center/cover no-repeat;
+    }
+    .hero-title {
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: #F3F4F6;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    }
+    .hero-sub strong { color: #FFFFFF; font-weight: 800; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(232, 33, 39, 0.25);
+      border: 1px solid var(--tesla-red);
+      color: #FFA5A8;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 18px;
+      border-radius: 20px;
+      margin-top: 8px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-specs-wrap {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .hero-specs {
+      display: flex;
+      gap: clamp(16px, 4vw, 48px);
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    }
+    .spec-item { display: flex; flex-direction: column; }
+    .spec-val { font-size: clamp(1.2rem, 3vw, 1.8rem); font-weight: 800; }
+    .spec-lbl { font-size: 0.72rem; color: #D1D5DB; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      width: 100%;
+      max-width: 620px;
+    }
+    @media (max-width: 600px) { .btn-row { flex-direction: column; } }
+    .t-btn {
+      flex: 1;
+      height: 46px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s;
+    }
+    .t-btn-primary { background: #FFFFFF; color: #000000; }
+    .t-btn-primary:hover { background: var(--tesla-red); color: #FFFFFF; }
+    .t-btn-red { background: var(--tesla-red); color: #FFFFFF; }
+    .t-btn-red:hover { background: #CC171D; }
+    .t-btn-glass { background: rgba(0,0,0,0.5); color: #FFFFFF; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); }
+    .t-btn-glass:hover { background: rgba(255,255,255,0.2); }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 70px 20px; }
+    .sec-title { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -0.01em; margin-bottom: 12px; text-align: center; }
+    .sec-desc { color: #9CA3AF; text-align: center; max-width: 740px; margin: 0 auto 48px; font-size: 1rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .feature-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 32px 26px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .feature-card:hover { transform: translateY(-4px); border-color: rgba(232, 33, 39, 0.4); }
+    .feature-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; color: #FFFFFF; }
+    .feature-card p { color: #9CA3AF; font-size: 0.92rem; line-height: 1.6; }
+
+    .specs-table-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 40px; }
+    table.specs-tbl { width: 100%; border-collapse: collapse; }
+    table.specs-tbl th { background: #1F242D; color: #FFFFFF; padding: 14px 20px; text-align: left; font-size: 0.88rem; }
+    table.specs-tbl td { padding: 14px 20px; border-bottom: 1px solid var(--border); font-size: 0.92rem; color: #D1D5DB; }
+    table.specs-tbl tr:last-child td { border-bottom: none; }
+
+    .calc-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 40px; max-width: 780px; margin: 0 auto; }
+    .calc-form-group { margin-bottom: 20px; }
+    .calc-form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: #D1D5DB; margin-bottom: 8px; }
+    .calc-form-group select, .calc-form-group input {
+      width: 100%; padding: 12px 16px; background: #0A0A0C; border: 1px solid var(--border);
+      border-radius: 6px; color: #FFFFFF; font-size: 0.95rem; outline: none;
+    }
+    .calc-result-box { background: #0A0A0C; border-radius: 10px; padding: 24px; margin-top: 24px; border: 1px solid rgba(255,255,255,0.06); }
+    .calc-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.92rem; color: #9CA3AF; }
+    .calc-row strong { color: #FFFFFF; }
+    .calc-total {
+      display: flex; justify-content: space-between; font-size: 1.35rem; font-weight: 800; color: var(--tesla-red);
+      border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 16px; margin-top: 16px;
+    }
+
+    .lead-section { background: linear-gradient(180deg, var(--bg-dark) 0%, #15181E 100%); padding: 80px 20px; border-top: 1px solid var(--border); }
+    .lead-form-box { max-width: 580px; margin: 0 auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 38px 32px; }
+
+    footer { background: #000000; padding: 28px 20px; text-align: center; font-size: 0.82rem; color: #777; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+    footer a { color: #BBB; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="/" class="logo-link" aria-label="Tesla Logo">
+      <svg class="logo-svg" viewBox="0 0 342 35" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 .1a9.7 9.7 0 007 7h11l.5.1v27.6h6.8V7.3L26 7h11a9.8 9.8 0 007-7H0zm238.6 0h-6.8v34.8H263a9.7 9.7 0 006-6.8h-30.3V0zm-52.3 6.8c3.6-1 6.6-3.8 7.4-6.9l-38.1.1v20.6h31.1v7.2h-24.4a13.6 13.6 0 00-8.7 7h39.9v-21h-31.2v-7h24zm116.2 28h6.7v-14h24.6v14h6.7v-21h-38zM85.3 7h26a9.6 9.6 0 007.1-7H78.3a9.6 9.6 0 007 7zm0 13.8h26a9.6 9.6 0 007.1-7H78.3a9.6 9.6 0 007 7zm0 14.1h26a9.6 9.6 0 007.1-7H78.3a9.6 9.6 0 007 7zM308.5 7h26a9.6 9.6 0 007-7h-40a9.6 9.6 0 007 7z"/>
+      </svg>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="/">Trang Chủ</a>
+      <a href="/model-y">Model Y</a>
+      <a href="/model-3" class="active">Model 3</a>
+      <a href="/cybertruck">Cybertruck</a>
+      <a href="/model-x">Model X</a>
+      <a href="/gioi-thieu/">Giới Thiệu</a>
+      <a href="#calculator">Dự Toán Lăn Bánh</a>
+      <a href="#test-drive" class="btn-highlight">Lái Thử</a>
+    </nav>
+
+    <button class="mobile-menu-btn" onclick="openDrawer()" aria-label="Menu chọn dòng xe">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div id="drawer-overlay" class="drawer-overlay" onclick="closeDrawer()"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Menu di động">
+    <div class="drawer-header">
+      <div class="drawer-brand">TESLA <span>SÀI GÒN</span></div>
+      <button class="drawer-close" onclick="closeDrawer()" aria-label="Đóng menu">&times;</button>
+    </div>
+    <div class="drawer-links">
+      <div class="drawer-category">Dòng Xe Điện</div>
+      <a href="/model-y">
+        Model Y
+        <small>SUV Điện Bán Chạy Nhất Thế Giới | Từ 2.399 Tỷ</small>
+      </a>
+      <a href="/model-3" style="background:#F4F4F6; color:var(--tesla-red);">
+        Model 3 Highland
+        <small>Sedan Thể Thao Tinh Tế | Từ 1.999 Tỷ</small>
+      </a>
+      <a href="/cybertruck">
+        Cybertruck
+        <small>Bán Tải Thép Không Gỉ Tương Lai | Từ 4.890 Tỷ</small>
+      </a>
+      <a href="/model-x">
+        Model X Plaid
+        <small>Cửa Cánh Chim Falcon Wing | Từ 4.290 Tỷ</small>
+      </a>
+
+      <div class="drawer-category" style="margin-top: 18px;">Dịch Vụ & Hỗ Trợ</div>
+      <a href="/">Trang Chủ (Coming Soon)</a>
+      <a href="/gioi-thieu/">Về Tesla Sài Gòn</a>
+      <a href="#calculator" onclick="closeDrawer()">Dự Toán Lăn Bánh TP.HCM</a>
+      <a href="#test-drive" onclick="closeDrawer()">Đăng Ký Lái Thử Tận Nơi</a>
+    </div>
+    <div class="drawer-footer">
+      <div>Hotline / Zalo: <a href="tel:0908795453">0908.795.453</a></div>
+      <div>Email: <a href="mailto:tesla.cskh@gmail.com">tesla.cskh@gmail.com</a></div>
+      <div style="font-size: 0.72rem; color: #888; margin-top: 6px;">Website: teslaauto.vn</div>
+    </div>
+  </aside>
+
+  <!-- HERO BANNER -->
+  <section class="hero-banner">
+    <div>
+      <h1 class="hero-title">Model 3 Highland</h1>
+      <p class="hero-sub">Sedan Thể Thao Tinh Tế Thế Hệ Mới | Giá từ <strong>1.999.000.000 đ</strong></p>
+      <div class="hero-badge">Ưu Đãi 100% Lệ Phí Trước Bạ Tại TP.HCM (0%)</div>
+    </div>
+
+    <div class="hero-specs-wrap">
+      <div class="hero-specs">
+        <div class="spec-item"><span class="spec-val">629 km</span><span class="spec-lbl">Phạm vi tối đa</span></div>
+        <div class="spec-item"><span class="spec-val">4.4s</span><span class="spec-lbl">0-100 km/h</span></div>
+        <div class="spec-item"><span class="spec-val">0.219 Cd</span><span class="spec-lbl">Hệ số cản khí</span></div>
+        <div class="spec-item"><span class="spec-val">17 Loa</span><span class="spec-lbl">Âm thanh Studio</span></div>
+      </div>
+
+      <div class="btn-row">
+        <a href="#calculator" class="t-btn t-btn-red">Dự Toán Lăn Bánh</a>
+        <a href="#test-drive" class="t-btn t-btn-primary">Đăng Ký Lái Thử</a>
+        <a href="https://zalo.me/0908795453" target="_blank" class="t-btn t-btn-glass">Chat Zalo Sala</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="container">
+    <h2 class="sec-title">Những Nâng Cấp Vượt Trội Trên Model 3 Highland</h2>
+    <p class="sec-desc">Tái thiết kế toàn diện để đem lại sự yên tĩnh tối đa, phong cách thể thao khí động học và khoang lái thông minh bậc nhất thế giới.</p>
+
+    <div class="grid-3">
+      <div class="feature-card">
+        <h3>Kính Cách Âm Acoustic 360°</h3>
+        <p>Toàn bộ kính xe đều được chế tạo 2 lớp cách âm chuyên biệt, giảm hơn 30% tiếng ồn gió và tiếng ồn đường xá so với thế hệ trước.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Màn Hình Cảm Ứng Sau 8 Inch</h3>
+        <p>Hành khách phía sau có thể tự điều chỉnh điều hòa độc lập, sưởi ghế và thưởng thức video giải trí Netflix, YouTube riêng biệt.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Đèn Viền Nội Thất 256 Màu</h3>
+        <p>Dải LED chạy vòng quanh cabin mang lại không gian tương lai sang trọng, biến đổi màu sắc linh hoạt theo sở thích cá nhân.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS TABLE -->
+  <section class="container">
+    <h2 class="sec-title">Thông Số Kỹ Thuật Model 3 Highland</h2>
+    <div class="specs-table-box">
+      <table class="specs-tbl">
+        <tr><th>Thông số</th><th>Model 3 Standard RWD</th><th>Model 3 Long Range AWD</th></tr>
+        <tr><td>Phạm vi di chuyển (WLTP)</td><td>513 km</td><td>629 km</td></tr>
+        <tr><td>Tăng tốc 0-100 km/h</td><td>6.1 giây</td><td>4.4 giây</td></tr>
+        <tr><td>Tốc độ tối đa</td><td>201 km/h</td><td>201 km/h</td></tr>
+        <tr><td>Hệ dẫn động</td><td>Cầu sau (Rear-Wheel Drive)</td><td>Hai cầu Dual Motor AWD</td></tr>
+        <tr><td>Hệ thống âm thanh</td><td>9 loa cao cấp + 1 amply</td><td>17 loa studio + 2 subwoofers</td></tr>
+        <tr><td>Chuẩn sạc</td><td>CCS2 / Wall Connector</td><td>CCS2 / Wall Connector</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="container" id="calculator">
+    <h2 class="sec-title">Dự Toán Chi Phí Lăn Bánh Model 3 Highland</h2>
+    <p class="sec-desc">Giá lăn bánh trọn gói tại TP.HCM với mức tiết kiệm tiền tỷ so với dòng xe thể thao Đức cùng công suất.</p>
+
+    <div class="calc-card">
+      <div class="calc-form-group">
+        <label>Chọn phiên bản Model 3:</label>
+        <select id="calc-variant" onchange="calcTotal()">
+          <option value="1999000000" selected>Model 3 Standard RWD — 1.999.000.000 đ</option>
+          <option value="2399000000">Model 3 Long Range AWD — 2.399.000.000 đ</option>
+        </select>
+      </div>
+
+      <div class="calc-form-group">
+        <label>Khu vực đăng ký biển số:</label>
+        <select id="calc-region" onchange="calcTotal()">
+          <option value="14000000" selected>TP. Hồ Chí Minh (Biển số: 14.000.000 đ)</option>
+          <option value="14000000">Hà Nội (Biển số: 14.000.000 đ)</option>
+          <option value="1000000">Tỉnh thành khác (Biển số: 1.000.000 đ)</option>
+        </select>
+      </div>
+
+      <div class="calc-result-box">
+        <div class="calc-row"><span>Giá niêm yết xe:</span><strong id="res-base">1.999.000.000 đ</strong></div>
+        <div class="calc-row"><span>Lệ phí trước bạ xe điện (0%):</span><strong style="color:#10B981;">0 đ (Miễn phí hoàn toàn)</strong></div>
+        <div class="calc-row"><span>Phí biển số:</span><strong id="res-plate">14.000.000 đ</strong></div>
+        <div class="calc-row"><span>Phí đường bộ (1 năm):</span><strong>1.560.000 đ</strong></div>
+        <div class="calc-row"><span>Bảo hiểm TNDS:</span><strong>570.700 đ</strong></div>
+        <div class="calc-total">
+          <span>Tổng Chi Phí Lăn Bánh:</span>
+          <span id="res-total">2.015.130.700 đ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD FORM -->
+  <section class="lead-section" id="test-drive">
+    <div class="lead-form-box">
+      <h2 style="font-size:1.6rem; font-weight:800; margin-bottom:8px; text-align:center;">Đặt Lịch Lái Thử Model 3 Highland</h2>
+      <p style="color:#9CA3AF; font-size:0.88rem; text-align:center; margin-bottom:24px;">Trải nghiệm cảm giác lái thể thao và độ tĩnh lặng cabin tuyệt đối tại TP.HCM.</p>
+
+      <form onsubmit="handleLeadSubmit(event, 'Model 3')">
+        <div class="calc-form-group">
+          <label>Họ và tên của Quý khách:</label>
+          <input type="text" id="lead-name" placeholder="Ví dụ: Trần Văn B" required>
+        </div>
+        <div class="calc-form-group">
+          <label>Số điện thoại (Zalo nhận xác nhận):</label>
+          <input type="tel" id="lead-phone" placeholder="Ví dụ: 0908795453" required>
+        </div>
+        <div class="calc-form-group">
+          <label>Khu vực giao xe lái thử:</label>
+          <select id="lead-district">
+            <option value="Quận 2 / KĐT Sala" selected>Khu đô thị Sala / TP. Thủ Đức</option>
+            <option value="Quận 1">Quận 1</option>
+            <option value="Quận 7 / Phú Mỹ Hưng">Quận 7 / Phú Mỹ Hưng</option>
+            <option value="Quận Bình Thạnh">Quận Bình Thạnh</option>
+            <option value="Quận khác TP.HCM">Quận khác tại TP.HCM</option>
+          </select>
+        </div>
+        <button type="submit" class="t-btn t-btn-red" style="width:100%; height:46px; margin-top:8px;">Gửi Yêu Cầu Lái Thử</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- BRAND SIGNATURE FOOTER -->
+  <footer>
+    © 2026 Tesla Sài Gòn — Hệ thống phân phối & kỹ thuật xe điện Tesla tại Việt Nam. Website chính thức: <a href="https://teslaauto.vn/">teslaauto.vn</a>
+  </footer>
+
+  <!-- FLOATING QUICK CONTACT BUTTONS -->
+  <div style="position:fixed; bottom:28px; right:28px; z-index:1500; display:flex; flex-direction:column; gap:12px;">
+    <a href="https://zalo.me/0908795453" target="_blank" aria-label="Chat Zalo 0908795453" style="width:50px; height:50px; border-radius:50%; background:#0068FF; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.3); text-decoration:none;">
+      <span style="color:#fff; font-weight:800; font-size:13px;">Zalo</span>
+    </a>
+    <a href="tel:0908795453" aria-label="Gọi Hotline 0908795453" style="width:50px; height:50px; border-radius:50%; background:#E82127; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.3); text-decoration:none;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.72 11.72 0 003.68.59 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.72 11.72 0 00.59 3.68 1 1 0 01-.24 1.02l-2.23 2.09z"/></svg>
+    </a>
+  </div>
+
+  <script>
+    const fmt = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
+    function openDrawer() {
+      document.getElementById('mobile-drawer').classList.add('active');
+      document.getElementById('drawer-overlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+      document.getElementById('mobile-drawer').classList.remove('active');
+      document.getElementById('drawer-overlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    function calcTotal() {
+      const base = parseFloat(document.getElementById('calc-variant').value) || 1999000000;
+      const plate = parseFloat(document.getElementById('calc-region').value) || 14000000;
+      const total = base + plate + 1560000 + 570700;
+      document.getElementById('res-base').innerText = fmt.format(base);
+      document.getElementById('res-plate').innerText = fmt.format(plate);
+      document.getElementById('res-total').innerText = fmt.format(total);
+    }
+    async function handleLeadSubmit(e, modelName) {
+      e.preventDefault();
+      const payload = {
+        full_name: document.getElementById('lead-name').value,
+        phone: document.getElementById('lead-phone').value,
+        car_model: 'Tesla ' + modelName,
+        district_hcm: document.getElementById('lead-district').value,
+        request_type: 'Đăng ký lái thử ' + modelName
+      };
+      try {
+        const res = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.success) {
+          alert('Đăng ký thành công! Chuyên viên Tesla Sài Gòn sẽ liên hệ lại ngay với Quý khách.');
+          e.target.reset();
+        } else {
+          alert(json.message || 'Gửi thất bại, vui lòng gọi 0908795453.');
+        }
+      } catch (err) {
+        alert('Đã gửi thông tin đăng ký!');
+      }
+    }
+  </script>
+</body>
+</html>

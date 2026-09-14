@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Không Tìm Thấy Trang | Tesla Sài Gòn</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --tesla-red: #E82127;
+      --tesla-dark: #0A0A0C;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--tesla-dark);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    /* Background Cyber Grid & Radar Scan */
+    .cyber-bg {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: 
+        radial-gradient(circle at 50% 30%, rgba(232, 33, 39, 0.12) 0%, transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      pointer-events: none;
+    }
+    
+    header {
+      padding: 24px 40px;
+      position: relative;
+      z-index: 10;
+    }
+    .logo-svg {
+      height: 16px;
+      width: 110px;
+      fill: #FFFFFF;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Animated 404 Display */
+    .error-code {
+      font-size: clamp(6rem, 16vw, 12rem);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      background: linear-gradient(180deg, #FFFFFF 30%, rgba(255,255,255,0.1) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+      user-select: none;
+      animation: floatPulse 4s ease-in-out infinite;
+    }
+
+    .radar-beam {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(260px, 45vw, 420px);
+      height: clamp(260px, 45vw, 420px);
+      border-radius: 50%;
+      border: 1px solid rgba(232, 33, 39, 0.25);
+      animation: ripple 3s infinite linear;
+      pointer-events: none;
+    }
+    .radar-beam::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: -1px; right: -1px; bottom: -1px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      animation: rotate 15s infinite linear;
+    }
+
+    .hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(232, 33, 39, 0.12);
+      border: 1px solid rgba(232, 33, 39, 0.4);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: #FF5A5F;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      animation: blink 2.5s infinite ease-in-out;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--tesla-red);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--tesla-red);
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+    p {
+      color: #8E8E93;
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      max-width: 540px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    /* Actions */
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      padding: 13px 28px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #FFFFFF;
+      color: #000000;
+    }
+    .btn-primary:hover {
+      background: var(--tesla-red);
+      color: #FFFFFF;
+      box-shadow: 0 0 20px rgba(232, 33, 39, 0.4);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    footer {
+      background: #000000;
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #777;
+      position: relative;
+      z-index: 10;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Keyframe Animations */
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes ripple {
+      0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.8; }
+      100% { transform: translate(-50%, -50%) scale(1.35); opacity: 0; }
+    }
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cyber-bg"></div>
+
+  <header>
+    <a href="/" aria-label="Tesla Logo">
+      <svg class="logo-svg" viewBox="0 0 342 35" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 .1a9.7 9.7 0 007 7h11l.5.1v27.6h6.8V7.3L26 7h11a9.8 9.8 0 007-7H0zm238.6 0h-6.8v34.8H263a9.7 9.7 0 006-6.8h-30.3V0zm-52.3 6.8c3.6-1 6.6-3.8 7.4-6.9l-38.1.1v20.6h31.1v7.2h-24.4a13.6 13.6 0 00-8.7 7h39.9v-21h-31.2v-7h24zm116.2 28h6.7v-14h24.6v14h6.7v-21h-38zM85.3 7h26a9.6 9.6 0 007.1-7H78.3a9.6 9.6 0 007 7zm0 13.8h26a9.6 9.6 0 007.1-7H78.3a9.6 9.6 0 007 7zm0 14.1h26a9.6 9.6 0 007.1-7H78.3a9.6 9.6 0 007 7zM308.5 7h26a9.6 9.6 0 007-7h-40a9.6 9.6 0 007 7z"/>
+      </svg>
+    </a>
+  </header>
+
+  <main>
+    <div class="radar-beam"></div>
+
+    <div class="error-code">404</div>
+
+    <h1>Đường Dẫn Không Tồn Tại</h1>
+    <p>Trang bạn đang truy cập có thể đã được thay đổi hoặc không có trong hệ thống dữ liệu. Hãy quay lại để tiếp tục lộ trình cùng Tesla.</p>
+
+    <div class="btn-group">
+      <a href="/" class="btn btn-primary">Trở Về Trang Chủ</a>
+      <a href="/model-y" class="btn btn-secondary">Khám Phá Model Y</a>
+      <a href="/gioi-thieu" class="btn btn-secondary">Về Tesla Sài Gòn</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Tesla Sài Gòn — Hệ thống phân phối & kỹ thuật xe điện Tesla tại Việt Nam. Website chính thức: <a href="https://teslaauto.vn/" style="color:#BBB; text-decoration:none;">teslaauto.vn</a>
+  </footer>
+
+</body>
+</html>

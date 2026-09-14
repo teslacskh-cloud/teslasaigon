@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/gioi-thieu/?",
+      "destination": "/gioi-thieu.html"
+    },
+    {
+      "source": "/model-y/?",
+      "destination": "/model-y.html"
+    },
+    {
+      "source": "/model-3/?",
+      "destination": "/model-3.html"
+    },
+    {
+      "source": "/cybertruck/?",
+      "destination": "/cybertruck.html"
+    },
+    {
+      "source": "/model-x/?",
+      "destination": "/model-x.html"
+    },
+    {
+      "source": "/lai-thu/?",
+      "destination": "/model-y.html"
+    },
+    {
+      "source": "/admin(.*)",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    }
+  ]
+}
