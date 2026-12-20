@@ -245,12 +245,12 @@
       letter-spacing: 0.1em;
     }
 
-    /* EARLY ACCESS NOTIFY FORM */
+    /* COMING SOON LAUNCH INFO CARD */
     .notify-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 36px clamp(20px, 4vw, 44px);
+      padding: 32px clamp(20px, 4vw, 44px);
       max-width: 680px;
       width: 100%;
       backdrop-filter: blur(16px);
@@ -258,47 +258,27 @@
       box-shadow: 0 20px 40px rgba(0,0,0,0.5);
     }
     .notify-card h3 {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 800;
       margin-bottom: 8px;
     }
     .notify-card p {
       color: #9CA3AF;
       font-size: 0.92rem;
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
-    .notify-form {
-      display: flex;
-      gap: 12px;
+    .notify-email {
+      font-size: 0.94rem;
+      color: #D1D5DB;
     }
-    @media (max-width: 600px) {
-      .notify-form { flex-direction: column; }
-    }
-    .notify-input {
-      flex: 1;
-      padding: 14px 18px;
-      background: rgba(10, 10, 12, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: #FFFFFF;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .notify-input:focus { border-color: var(--tesla-red); }
-    .notify-btn {
-      padding: 14px 28px;
-      background: var(--tesla-red);
-      color: #FFFFFF;
+    .notify-email a {
+      color: #FF6B6F;
       font-weight: 700;
-      font-size: 0.92rem;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.2s, transform 0.2s;
+      text-decoration: none;
     }
-    .notify-btn:hover { background: #CC171D; transform: translateY(-1px); }
+    .notify-email a:hover {
+      text-decoration: underline;
+    }
 
     /* FLEET EXPLORER SECTION */
     .fleet-section {
@@ -433,7 +413,7 @@
       <a href="/cybertruck">Cybertruck</a>
       <a href="/model-x">Model X</a>
       <a href="/gioi-thieu/">Giới Thiệu</a>
-      <a href="https://zalo.me/0908795453" target="_blank" style="color:var(--tesla-red);">Liên hệ</a>
+      <a href="mailto:tesla.cskh@gmail.com" style="color:var(--tesla-red);">Email CSKH</a>
     </nav>
 
     <button class="mobile-menu-btn" onclick="openDrawer()" aria-label="Menu chọn dòng xe">
@@ -473,10 +453,8 @@
 
       <div class="drawer-category" style="margin-top: 18px;">Hệ Thống Phân Phối</div>
       <a href="/gioi-thieu/">Về Tesla Sài Gòn (Entity HCM)</a>
-      <a href="https://zalo.me/0908795453" target="_blank">Chat Trực Tiếp Zalo Sala</a>
     </div>
     <div class="drawer-footer">
-      <div>Hotline / Zalo: <a href="tel:0908795453">0908.795.453</a></div>
       <div>Email: <a href="mailto:tesla.cskh@gmail.com">tesla.cskh@gmail.com</a></div>
       <div style="font-size: 0.72rem; color: #888; margin-top: 6px;">Website: teslaauto.vn</div>
     </div>
@@ -496,7 +474,7 @@
       Không gian trưng bày, trung tâm kỹ thuật bảo dưỡng pin cao áp và dịch vụ lái thử xe Tesla tận nơi đầu tiên tại TP. Hồ Chí Minh đang hoàn thiện các khâu kiểm chuẩn cuối cùng.
     </p>
 
-    <!-- COUNTDOWN TIMER (01/01/2027) -->
+    <!-- COUNTDOWN TIMER (31/03/2027) -->
     <div class="countdown-grid">
       <div class="timer-card">
         <div class="timer-val" id="t-days">--</div>
@@ -516,21 +494,19 @@
       </div>
     </div>
 
-    <!-- EARLY ACCESS NOTIFICATION FORM -->
+    <!-- COMING SOON LAUNCH NOTICE -->
     <div class="notify-card">
-      <h3>Đăng Ký Nhận Lời Mời Khai Trương & Lái Thử Sớm</h3>
-      <p>Nhận bảng giá phân phối chính thức kèm gói ưu đãi lắp đặt bộ sạc Tesla Wall Connector tại nhà.</p>
-      
-      <form class="notify-form" onsubmit="handleNotifySubmit(event)">
-        <input type="text" id="notify-phone" class="notify-input" placeholder="Nhập Số điện thoại hoặc Zalo của Quý khách..." required>
-        <button type="submit" class="notify-btn">Nhận Lời Mời Trải Nghiệm</button>
-      </form>
+      <h3>Dự Kiến Khai Trương Chính Thức: Hết 31/03/2027</h3>
+      <p>Hệ thống trưng bày, bảo dưỡng kỹ thuật và phân phối xe điện Tesla chính hãng đang trong giai đoạn hoàn thiện cơ sở hạ tầng.</p>
+      <div class="notify-email">
+        Email hỗ trợ & hợp tác: <a href="mailto:tesla.cskh@gmail.com">tesla.cskh@gmail.com</a>
+      </div>
     </div>
 
     <!-- DÒNG XE ĐIỆN -->
     <section class="fleet-section">
       <h2 class="fleet-heading">Khám Phá Các Dòng Xe Điện Tesla Sắp Phân Phối</h2>
-      <p class="fleet-sub">Bấm vào từng dòng xe để xem chi tiết thông số kỹ thuật, bảng tính lăn bánh và đặt lịch lái thử riêng biệt.</p>
+      <p class="fleet-sub">Bấm vào từng dòng xe để xem chi tiết thông số kỹ thuật và bảng dự toán chi phí lăn bánh riêng biệt.</p>
 
       <div class="fleet-grid">
         <a href="/model-y" class="fleet-card">
@@ -621,16 +597,6 @@
     © 2026 Tesla Sài Gòn — Hệ thống phân phối & kỹ thuật xe điện Tesla tại Việt Nam. Website chính thức: <a href="https://teslaauto.vn/">teslaauto.vn</a>
   </footer>
 
-  <!-- FLOATING QUICK CONTACT BUTTONS -->
-  <div style="position:fixed; bottom:28px; right:28px; z-index:1500; display:flex; flex-direction:column; gap:12px;">
-    <a href="https://zalo.me/0908795453" target="_blank" aria-label="Chat Zalo 0908795453" style="width:50px; height:50px; border-radius:50%; background:#0068FF; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.3); text-decoration:none;">
-      <span style="color:#fff; font-weight:800; font-size:13px;">Zalo</span>
-    </a>
-    <a href="tel:0908795453" aria-label="Gọi Hotline 0908795453" style="width:50px; height:50px; border-radius:50%; background:#E82127; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.3); text-decoration:none;">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.72 11.72 0 003.68.59 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.72 11.72 0 00.59 3.68 1 1 0 01-.24 1.02l-2.23 2.09z"/></svg>
-    </a>
-  </div>
-
   <!-- PARTICLES SCRIPT & COUNTDOWN LOGIC -->
   <script>
     // 1. Mobile drawer
@@ -645,8 +611,8 @@
       document.body.style.overflow = '';
     }
 
-    // 2. Countdown Timer (Mục tiêu: 01/01/2027 00:00:00)
-    const targetDate = new Date('2027-01-01T00:00:00+07:00');
+    // 2. Countdown Timer (Mục tiêu: Hết 31/03/2027 23:59:59)
+    const targetDate = new Date('2027-03-31T23:59:59+07:00');
     function updateCountdown() {
       const now = new Date();
       const diff = Math.max(0, targetDate - now);
@@ -663,35 +629,7 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    // 3. Early access form
-    async function handleNotifySubmit(e) {
-      e.preventDefault();
-      const phone = document.getElementById('notify-phone').value;
-      try {
-        const res = await fetch('/api/leads', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            full_name: 'Khách Đăng Ký Coming Soon',
-            phone: phone,
-            car_model: 'Đăng ký nhận thông tin khai trương',
-            district_hcm: 'TP. Hồ Chí Minh',
-            request_type: 'Đăng ký Coming Soon'
-          })
-        });
-        const json = await res.json();
-        if (json.success) {
-          alert('Đăng ký thành công! Tesla Sài Gòn sẽ gửi thiệp mời khai trương đến Quý khách qua SĐT/Zalo.');
-          e.target.reset();
-        } else {
-          alert(json.message || 'Đăng ký thành công!');
-        }
-      } catch (err) {
-        alert('Đã gửi thông tin đăng ký!');
-      }
-    }
-
-    // 4. Ambient Particle Animation on Canvas
+    // 3. Ambient Particle Animation on Canvas
     const canvas = document.getElementById('ambient-canvas');
     const ctx = canvas.getContext('2d');
     let width, height;
