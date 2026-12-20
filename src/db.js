@@ -128,7 +128,7 @@ const settingCount = db.prepare('SELECT COUNT(*) as count FROM settings').get().
 if (settingCount === 0) {
   const insertSetting = db.prepare('INSERT INTO settings (key, value) VALUES (?, ?)');
   insertSetting.run('showroom_address', 'Khu đô thị Sala, TP. Thủ Đức, TP. Hồ Chí Minh');
-  insertSetting.run('phone_hotline', '0908795453');
+  insertSetting.run('phone_hotline', '');
   insertSetting.run('email_cskh', 'tesla.cskh@gmail.com');
   insertSetting.run('webhook_url', 'https://n8n.yourdomain.com/webhook/tesla-leads');
   insertSetting.run('site_title', 'Tesla Auto Sài Gòn - Hệ Thống Phân Phối & Kỹ Thuật Tesla Việt Nam');
